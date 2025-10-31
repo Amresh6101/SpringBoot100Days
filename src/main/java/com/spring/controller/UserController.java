@@ -52,15 +52,4 @@ public class UserController {
         // url /api/users/search?keyword=abc
         return userService.searchUsers(keyword);
     }
-
-    // exception method
-    @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<Map<String,Object>> handleRuntimeException(RuntimeException runtimeException){
-        Map<String,Object> errorResponse=new HashMap<>();
-        errorResponse.put("timeStamp", LocalDateTime.now());
-        errorResponse.put("message", runtimeException.getMessage());
-        return  new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
-    }
-
-
 }

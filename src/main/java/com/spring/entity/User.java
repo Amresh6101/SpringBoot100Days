@@ -22,3 +22,10 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 }
+
+// logging
+// trace --most granule -1
+// debug -- most granule -2
+// info-- by default
+// warn
+// error
