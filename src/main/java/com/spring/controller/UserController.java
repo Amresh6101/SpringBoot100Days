@@ -3,9 +3,14 @@ package com.spring.controller;
 import com.spring.entity.User;
 import com.spring.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/users")
@@ -44,7 +49,18 @@ public class UserController {
 
     @GetMapping("/search")
     public List<User> searchUsers(@RequestParam String keyword) {
+        // url /api/users/search?keyword=abc
         return userService.searchUsers(keyword);
     }
+
+    // exception method
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<Map<String,Object>> handleRuntimeException(RuntimeException runtimeException){
+        Map<String,Object> errorResponse=new HashMap<>();
+        errorResponse.put("timeStamp", LocalDateTime.now());
+        errorResponse.put("message", runtimeException.getMessage());
+        return  new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
+    }
+
 
 }
